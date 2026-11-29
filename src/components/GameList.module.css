@@ -23,7 +23,7 @@
   padding: 24px;
   border-radius: var(--radius-medium);
   background: var(--color-surface);
-  box-shadow: var(--shadow-small);
+  box-shadow: var(--shadow-button);
   text-align: center;
 }
 

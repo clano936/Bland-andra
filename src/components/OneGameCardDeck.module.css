@@ -19,7 +19,7 @@
   overflow-x: hidden;
   border-radius: var(--radius-large);
   padding: 1.5rem;
-  box-shadow: var(--shadow-large);
+  box-shadow: var(--shadow-button);
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
@@ -39,7 +39,6 @@
 }
 
 .closeBtn {
-  composes: button from global;
   width: var(--button-min-height);
   height: var(--button-min-height);
   flex-shrink: 0;
@@ -58,7 +57,7 @@
   justify-content: center;
   align-items: center;
   text-align: center;
-  box-shadow: var(--shadow-small);
+  box-shadow: var(--shadow-button);
   position: relative;
   touch-action: none; /* Viktigt! Hindrar sidan från att skrolla när man drar */
 }
