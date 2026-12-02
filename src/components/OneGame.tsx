@@ -41,12 +41,12 @@ export default function OneGame({ game }: OneGameProps) {
       </div>
 
       <div className={styles.categoryBageRow}>
-        <span className={styles.metaBadge}>
+        <span className={styles.categoryBage}>
           <img src={person} alt="" style={{ height: '18px', width: '18px' }} />{' '}
           {game.minPeople}–{game.maxPeople}
         </span>
 
-        <span className={styles.metaBadge}>
+        <span className={styles.categoryBage}>
           <img src={clock} alt="" /> {game.time} min
         </span>
 
@@ -56,7 +56,7 @@ export default function OneGame({ game }: OneGameProps) {
             const { label, symbol } = CATEGORY_INFO[key];
 
             return (
-              <span key={key} className={styles.metaBadge}>
+              <span key={key} className={styles.categoryBage}>
                 <img src={symbol} alt="" />
                 <span>{label}</span>
               </span>

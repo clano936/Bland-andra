@@ -10,17 +10,30 @@
 
 /* Solgul rundad toppsektion */
 .header {
-  background: var(--gradient-detail);
-  padding: 0.2rem 0.2rem 6rem;
-  background-size: contain;
-  background-position: center;
-  background-repeat: no-repeat;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'navRow'
+    'content'
+    'meta';
+
+  gap: 12px 16px;
+  width: 100%;
+  padding: 18px;
+
+  border: 0;
+  border-radius: var(--radius-large);
+
+  color: var(--color-text-on-card);
+  background: var(--color-card-background);
+
+  box-shadow: var(--shadow-button);
+  text-decoration: none;
 }
 
 .categoryBadges {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
-
 }
 
 .categoryBadge {
@@ -35,6 +48,7 @@
 }
 
 .navRow {
+  grid-area: navRow;
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -106,6 +120,6 @@
 .infoBackground {
   background: var(--color-card-background);
   padding: 0.3rem;
-  
+
   border-radius: var(--radius-medium);
 }

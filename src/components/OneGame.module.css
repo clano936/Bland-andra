@@ -2,6 +2,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
+    'nav'
     'content'
     'meta';
 
@@ -21,10 +22,20 @@
   transition: transform 0.2s ease;
 }
 
+/* Navigation (Används i OneGamePage) */
+.navRow {
+  grid-area: nav;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 /* Med bild */
 .withImage {
   grid-template-columns: 92px minmax(0, 1fr);
   grid-template-areas:
+    'nav nav'
     'image content'
     'meta meta';
 }
@@ -33,6 +44,7 @@
 .withoutImage {
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
+    'nav'
     'content'
     'meta';
 }
@@ -83,7 +95,7 @@
   gap: 8px;
 }
 
-.metaBadge {
+.categoryBage {
   display: inline-flex;
   align-items: center;
   min-height: 34px;
@@ -95,7 +107,7 @@
   font-weight: 600;
 }
 
-.metaBadge img {
+.categoryBage img {
   height: 15px;
   width: 15px;
   margin-right: 5px;
