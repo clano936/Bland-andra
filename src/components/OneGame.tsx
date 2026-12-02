@@ -7,6 +7,7 @@ import clock from '../assets/Exporterade/Klocka.png';
 import Drinking from '../assets/Exporterade/Öl.png';
 import person from '../assets/Exporterade/Personer.png';
 import Flexibel from '../assets/Exporterade/Rörlighet.png';
+import smile from '../assets/Exporterade/Smile.png';
 import type { GameProps } from '../types/game';
 import styles from './OneGame.module.css';
 
@@ -15,7 +16,7 @@ interface OneGameProps {
 }
 
 const CATEGORY_INFO: Record<string, { symbol: string }> = {
-  family: { symbol: 'F' },
+  family: { symbol: smile },
   drinking: { symbol: Drinking },
   spicy: { symbol: Spicy },
   love: { symbol: Love },
