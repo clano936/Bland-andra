@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router';
 
 import logga from '../assets/logga.png';
 import type { FilterValues } from '../types/filterValues';
@@ -21,6 +22,8 @@ export default function Header({
 }: HeaderProps) {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
 
+  const navigate = useNavigate();
+
   return (
     <header className={styles.header}>
       <div className={styles.hero}>
@@ -28,16 +31,13 @@ export default function Header({
       </div>
 
       <div className={styles.controls}>
-        <div className={styles.logoButton}>
-          <img
-            src={logga}
-            className={styles.logo}
-            width="52"
-            height="52"
-            alt="Bland andra"
-          />
-        </div>
-
+        <button
+          type="button"
+          className={styles.logoButton}
+          onClick={() => void navigate('/profile')}
+        >
+          Profil
+        </button>
         <SearchBar value={search} onChange={onSearchChange} />
 
         <button

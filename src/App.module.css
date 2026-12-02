@@ -4,7 +4,7 @@
   margin: 0 auto;
   overflow: hidden;
   background: var(--gradient-page);
-  box-shadow: var(--shadow-large);
+  box-shadow: var(--shadow);
 }
 
 .statusMessage {

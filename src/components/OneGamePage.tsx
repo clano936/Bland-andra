@@ -2,10 +2,18 @@ import { get, ref } from 'firebase/database';
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 
+import Spicy from '../assets/Exporterade/Chili.png';
+import Deep from '../assets/Exporterade/Hjärna.png';
+import Love from '../assets/Exporterade/Hjärta.png';
+import clock from '../assets/Exporterade/Klocka.png';
+import Drinking from '../assets/Exporterade/Öl.png';
+import person from '../assets/Exporterade/Personer.png';
+import Flexibel from '../assets/Exporterade/Rörlighet.png';
 import { db } from '../firebase';
 import type { GameProps } from '../types/game';
+import styles from './OneGame.module.css';
 import OneGameCardDeck from './OneGameCardDeck';
-import styles from './OneGamePage.module.css';
+import stylesPage from './OneGamePage.module.css';
 
 async function getGameById(id: string | undefined): Promise<GameProps | undefined> {
   if (!id) {
@@ -20,13 +28,13 @@ async function getGameById(id: string | undefined): Promise<GameProps | undefine
   return { ...snapshot.val(), id } as GameProps;
 }
 
-const CATEGORY_INFO: Record<string, { label: string; symbol: string }> = {
-  family: { label: 'Familj', symbol: ':)' },
-  drinking: { label: 'Fest', symbol: ';)' },
-  spicy: { label: 'Spicy', symbol: ';)' },
-  love: { label: 'Kärlek', symbol: ':)' },
-  deep: { label: 'Djup', symbol: ':)' },
-  flexible: { label: 'Flexibel', symbol: 'F' }
+const CATEGORY_INFO: Record<string, { symbol: string }> = {
+  family: { symbol: 'F' },
+  drinking: { symbol: Drinking },
+  spicy: { symbol: Spicy },
+  love: { symbol: Love },
+  deep: { symbol: Deep },
+  flexible: { symbol: Flexibel }
 };
 
 export default function OneGamePage() {
@@ -79,75 +87,64 @@ export default function OneGamePage() {
   function onBack() {
     void navigate('/');
   }
+  const hasImage = game.imageUrl !== 'bild';
 
   return (
-    <main className={styles.container}>
-      {/* Header */}
-      {/*Bakrundsbild */}
-      {/* om bildens url inte är standard bild dvs inte fins*/}
-      {/* Bakgrundsbild */}
+    <main className={stylesPage.container}>
       <header
-        className={`${styles.header} ${game.imageUrl ? styles.hasBackground : 'bild'}`}
-        style={
-          game.imageUrl ? { backgroundImage: `url(".${game.imageUrl}")` } : undefined
-        }
+        className={`${styles.gameCard} ${
+          // Vilken style vi har bestäms om vi har en bild eller inte
+          hasImage ? styles.withImage : styles.withoutImage
+        }`}
       >
+        {hasImage && (
+          <img src={'.' + game.imageUrl} className={styles.gameImage} alt="" />
+        )}
+
         <div className={styles.navRow}>
-          <button className={styles.pillButton} onClick={onBack}>
+          <button className={stylesPage.pillButton} onClick={onBack}>
             ← Alla spel
           </button>
-          <button className={styles.pillButton}>♡ Spara</button>
+          <button className={stylesPage.pillButton}>♡ Spara</button>
         </div>
-        <h1 className={styles.title}>{game.name}</h1>
-        
-        
-        
-      </header>
 
+        <div className={styles.content}>
+          <h3 className={styles.title}>{game.name}</h3>
+          <p className={styles.description}>{game.description}</p>
+        </div>
 
+        <div className={styles.categoryBageRow}>
+          <span className={styles.categoryBage}>
+            <img src={person} alt="" style={{ height: '18px', width: '18px' }} />{' '}
+            {game.minPeople}–{game.maxPeople}
+          </span>
 
-      <div className={styles.infoBackground}>
-          {/* Filtrera ut alla aktiva kategorier (förutom "saved") */}
-        <div className={styles.categoryBadges}>
+          <span className={styles.categoryBage}>
+            <img src={clock} alt="" /> {game.time} min
+          </span>
+
           {Object.entries(game.categories)
             .filter(([key, isActive]) => isActive && key in CATEGORY_INFO)
             .map(([key]) => {
-              const { label, symbol } = CATEGORY_INFO[key];
+              const { symbol } = CATEGORY_INFO[key];
+
               return (
-                <span key={key} className={styles.categoryBadge}>
-                  <span aria-hidden="true">{symbol}</span>
-                  <span>{label}</span>
+                <span key={key} className={styles.categoryBage}>
+                  <img src={symbol} alt="" />
                 </span>
               );
             })}
-               <div className={styles.categoryBadge}>
-                    <div>👥 </div>
-                    <span>
-                      {game.minPeople} - {game.maxPeople}
-                    </span>
-                  </div>
-                  <div className={styles.categoryBadge}>
-                    <div>⏱️<br/></div>
-                    <span>{game.time} min</span>
-                  </div>
-                  <div className={styles.categoryBadge}>
-                    <div>⚡</div>
-                    <span>{game.time}</span>
-                  </div>
-              </div>
-
-              <p className={styles.description}>{game.description}</p>
         </div>
-      
+      </header>
 
       {/**Rules */}
-      <ol className={styles.rulesList}>
+      <ol className={stylesPage.rulesList}>
         {Object.entries(game.rules).map(([ruleKey, ruleText], index) => (
           /* ruleKey är t.ex. "rule1", vilket ESLint älskar! */
-          <li key={ruleKey} className={styles.ruleCard}>
+          <li key={ruleKey} className={stylesPage.ruleCard}>
             {/* index + 1 visar snyggt 1, 2, 3... för användaren */}
-            <span className={styles.ruleNumber}>{index + 1}</span>
-            <p className={styles.ruleText}>{ruleText.trim()}</p>
+            <span className={stylesPage.ruleNumber}>{index + 1}</span>
+            <p className={stylesPage.ruleText}>{ruleText.trim()}</p>
           </li>
         ))}
       </ol>

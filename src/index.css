@@ -10,28 +10,26 @@
 }
 
 :root {
-  /* Brand */
-  --color-brand-purple: oklch(73.716% 0.18328 323.43);
-  --color-brand-purple-dark: oklch(0.427618 0.127476 325.7775);
-  --color-brand-purple-soft: oklch(0.902681 0.033119 322.7724);
-  --color-brand-yellow: oklch(91.052% 0.15393 96.639);
-  --color-brand-orange: oklch(75.862% 0.17676 60.629 / 0.836);
-  --color-brand-orange-light: oklch(0.833301 0.114567 73.9267);
-  --color-brand-pink: oklch(0.834139 0.081633 342.6683);
+  /* costum */
+  --color-costum-magenta: oklch(73.716% 0.18328 323.43);
+  --color-costum-magenta-dark: oklch(0.427618 0.127476 325.7775);
+  --color-costum-magenta-ligth: oklch(0.902681 0.033119 322.7724);
+  --color-costum-yellow: oklch(91.052% 0.15393 96.639);
+  --color-costum-orange: oklch(75.862% 0.17676 60.629 / 0.836);
+  --color-costum-orange-light: oklch(0.833301 0.114567 73.9267);
+  --color-costum-pink: oklch(0.834139 0.081633 342.6683);
 
   /* Ytor */
-  --color-page-background: oklch(0.889517 0.137072 94.2363);
+  --color-page-background: var(--color-costum-orange-light);
   --color-surface: oklch(1 0 0);
-  --color-surface-soft: oklch(98.703% 0.01058 76.455 / 0.955);
-  --color-surface-muted: oklch(0.943095 0.019786 323.2308);
-  --color-card-background: var(--color-brand-orange);
+  --color-card-background: var(--color-costum-orange);
   --color-overlay: oklch(0.217946 0.019595 326.2241 / 0.7);
 
   /* Text */
   --color-text: oklch(0.342745 0.02246 320.1019);
   --color-text-muted: oklch(0.545392 0.018091 319.4535);
   --color-text-heading: oklch(0.328334 0.089796 324.7687);
-  --color-text-on-brand: oklch(1 0 0);
+  --color-text-on-costum: oklch(1 0 0);
   --color-text-on-yellow: oklch(0.454948 0.140576 326.5386);
 
   /* Linjer och kontroller */
@@ -48,9 +46,6 @@
   --color-danger-background: oklch(0.935955 0.031971 47.3528);
 
   /* Skuggor */
-  --shadow-small: 0 4px 10px oklch(0.317071 0.067708 324.7722 / 0.12);
-  --shadow-medium: 0 12px 30px oklch(0.317071 0.067708 324.7722 / 0.18);
-  --shadow-large: 0 24px 60px oklch(0.217946 0.019595 326.2241 / 0.28);
   --shadow-button: 0 4px 0 oklch(0.317071 0.067708 324.7722 / 0.18);
   --shadow-filter-lines1: 0 9px 0 var(--color-text-muted);
   --shadow-filter-lines2: 0 18px 0 var(--color-text-muted);
@@ -59,31 +54,31 @@
   /* Gradienter */
   --gradient-page: linear-gradient(
     180deg,
-    var(--color-brand-yellow) 0%,
-    var(--color-brand-yellow) 28%,
-    var(--color-brand-orange-light) 60%,
-    var(--color-brand-pink) 82%,
-    var(--color-brand-purple-soft) 100%
+    var(--color-costum-yellow) 0%,
+    var(--color-costum-yellow) 28%,
+    var(--color-costum-orange-light) 60%,
+    var(--color-costum-pink) 82%,
+    var(--color-costum-magenta-ligth) 100%
   );
 
   --gradient-detail: linear-gradient(
     145deg,
-    var(--color-brand-yellow)1%,
-    var(--color-brand-purple)100%
+    var(--color-costum-yellow) 1%,
+    var(--color-costum-magenta) 100%
   );
 
   /* Semantiska roller: byt dessa för att ändra en hel typ av yta. */
-  --color-detail-background: var(--color-surface-soft);
-  --color-card-hover: var(--color-brand-orange-light);
+  --color-detail-background: var(--color-surface);
+  --color-card-hover: var(--color-costum-orange-light);
   --color-text-on-card: var(--color-text-heading);
-  --color-stat-background: var(--color-brand-purple-soft);
+  --color-stat-background: var(--color-costum-magenta-ligth);
   --color-category-background: color-mix(in oklch, var(--color-surface) 95%, transparent);
-  --color-rule-number-background: var(--color-brand-orange);
+  --color-rule-number-background: var(--color-costum-orange);
   --color-rule-number-text: var(--color-text-heading);
-  --color-deck-card-border: var(--color-brand-orange-light);
-  --color-selected-background: var(--color-brand-purple-dark);
-  --color-selected-border: var(--color-brand-purple-dark);
-  --color-selected-text: var(--color-text-on-brand);
+  --color-deck-card-border: var(--color-costum-orange-light);
+  --color-selected-background: var(--color-costum-magenta-dark);
+  --color-selected-border: var(--color-costum-magenta-dark);
+  --color-selected-text: var(--color-text-on-costum);
 
   /* Gemensamma knappar: form, storlek och rörelse. */
   --button-radius: var(--radius-pill);
@@ -99,20 +94,20 @@
   --control-easing: ease;
   --focus-outline: 3px solid var(--color-focus);
   --focus-offset: 3px;
-  --shadow-focus: 0 0 0 4px var(--color-brand-purple-soft);
+  --shadow-focus: 0 0 0 4px var(--color-costum-magenta-ligth);
   --disabled-opacity: 0.5;
 
   /* Knappvarianter: moduler väljer en roll, aldrig en egen färg. */
-  --button-default-background: var(--color-brand-purple-soft);
-  --button-default-hover: var(--color-surface-muted);
+  --button-default-background: var(--color-costum-magenta-ligth);
+  --button-default-hover: var(--color-surface);
   --button-default-text: var(--color-text-heading);
   --button-default-border: transparent;
-  --button-primary-background: var(--color-brand-purple-dark);
+  --button-primary-background: var(--color-costum-magenta-dark);
   --button-primary-hover: var(--color-text-heading);
-  --button-primary-text: var(--color-text-on-brand);
+  --button-primary-text: var(--color-text-on-costum);
   --button-primary-border: transparent;
   --button-surface-background: var(--color-surface);
-  --button-surface-hover: var(--color-surface-muted);
+  --button-surface-hover: var(--color-surface);
   --button-surface-text: var(--color-text);
   --button-surface-border: var(--color-border-strong);
   --button-success-background: var(--color-success-background);
@@ -129,8 +124,8 @@
     var(--color-danger)
   );
   --button-danger-text: var(--color-danger);
-  --button-logo-background: var(--color-brand-yellow);
-  --button-logo-hover: var(--color-brand-orange-light);
+  --button-logo-background: var(--color-costum-yellow);
+  --button-logo-hover: var(--color-costum-orange-light);
 
   /* Typografi */
   --font-body: sans-serif;
@@ -157,7 +152,7 @@
   line-height: 1.4;
   font-weight: 400;
   color: var(--color-text);
-  background: var(--color-brand-purple);
+  background: var(--color-costum-magenta);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -176,14 +171,14 @@
 html {
   min-width: 320px;
   min-height: 100%;
-  background: var(--color-brand-purple);
+  background: var(--color-costum-magenta);
 }
 
 body {
   min-width: 320px;
   min-height: 100svh;
   margin: 0;
-  background: var(--color-brand-purple);
+  background: var(--color-costum-magenta);
 }
 
 :where(body, button, input, select, textarea) {
@@ -243,8 +238,8 @@ p {
 }
 
 ::selection {
-  color: var(--color-text-on-brand);
-  background: var(--color-brand-purple-dark);
+  color: var(--color-text-on-costum);
+  background: var(--color-costum-magenta-dark);
 }
 
 /* ==================================================
