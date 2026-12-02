@@ -56,7 +56,11 @@ export default function OneGame({ game }: OneGameProps) {
             const { symbol } = CATEGORY_INFO[key];
 
             return (
-              <span key={key} className={styles.categoryBage}>
+              <span
+                key={key}
+                className={styles.categoryBage}
+                style={{ background: ' #f9741600' }}
+              >
                 <img src={symbol} alt="" />
               </span>
             );

@@ -157,8 +157,6 @@ export default function OneGamePage() {
             style={{
               width: '100%',
               padding: '1rem',
-              background: 'linear-gradient(135deg, #f97316, #ea580c)',
-              color: 'white',
               fontSize: '1.1rem'
             }}
             onClick={() => setIsGameActive(true)}
