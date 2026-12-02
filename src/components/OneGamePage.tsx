@@ -155,22 +155,12 @@ export default function OneGamePage() {
 
       {/* Visa bara startknappen om spelet faktiskt har kort */}
       {game.hasCards && game.cards && game.cards.length > 0 && (
-        <div
-          className={styles.starGamebutton}
-          style={{ padding: '0 1.25rem', marginBottom: '1.5rem' }}
+        <button
+          onClick={() => setIsGameActive(true)}
+          className={(stylesPage.pillButton, stylesPage.starGamebutton)}
         >
-          <button
-            className={styles.pillButton}
-            style={{
-              width: '100%',
-              padding: '1rem',
-              fontSize: '1.1rem'
-            }}
-            onClick={() => setIsGameActive(true)}
-          >
-            Starta spelet
-          </button>
-        </div>
+          Starta spelet
+        </button>
       )}
 
       {/* Kortleks-overlayen när spelet är igång */}
