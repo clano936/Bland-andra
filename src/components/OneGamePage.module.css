@@ -1,5 +1,8 @@
 /* Mobilcentrerad behållare */
 .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   max-width: 440px;
   margin: 0 auto;
   min-height: 100svh;
@@ -120,13 +123,7 @@
   padding: 0.3rem;
   border-radius: var(--radius-medium);
 }
-
-@media (max-width: 420px) {
-  .figurer {
-    margin-left: 1px;
-    margin-right: 1px;
-    height: 25px;
-    width: 25px;
-    align-items: center;
-  }
+.starGamebutton {
+  width: 300px;
+  background: var(--color-card-background);
 }
