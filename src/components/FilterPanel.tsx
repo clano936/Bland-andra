@@ -8,6 +8,7 @@ import smile from '../assets/Exporterade/Smile.png';
 import deep from '../assets/Exporterade/Tankebubla.png';
 import type { FilterValues } from '../types/filterValues';
 import styles from './FilterPanel.module.css';
+import { useState } from 'react';
 
 interface FilterPanelProps {
   filters: FilterValues;
@@ -50,10 +51,27 @@ function FilterPanel({ filters, onChange, onClose }: FilterPanelProps) {
     'flexible'
   ] as const;
 
+  function getImageSrcFromCategotyName(cat: string) {
+    if (cat === 'spicy') {
+      return chili;
+    } else if (cat === 'family') {
+      return smile;
+    } else if (cat === 'drinking') {
+      return beer;
+    } else if (cat === 'love') {
+      return heart;
+    } else if (cat === 'deep') {
+      return deep;
+    } else if (cat === 'flexible') {
+      return flexible;
+    }
+    return smile;
+  }
+
   return (
     <div className="filter-overlay" onClick={onClose}>
       <div className="filter-panel" onClick={(e) => e.stopPropagation()}>
-        <div className="filter-header">
+        <div className={styles.filterheader}>
           <h2>Filter games</h2>
 
           <button onClick={onClose}>Back</button>
@@ -64,15 +82,19 @@ function FilterPanel({ filters, onChange, onClose }: FilterPanelProps) {
 
         <p>{filters.players} players</p>
 
-        <div className="range-slider">
+        <div className={styles.rangeslider}>
           <img src={person} alt="" />
           <input
             type="range"
             min="2"
-            max="20"
+            max="10"
             value={filters.players}
             onChange={(e) => onChange({ ...filters, players: Number(e.target.value) })}
           />
+          <img src={person} alt="" />
+          {filters.players >= 2 && <img src={person} alt="" />}
+          {filters.players >= 3 && <img src={person} alt="" />}
+          {filters.players >= 4 && <img src={person} alt="" />}
         </div>
 
         {/* Game duration */}
@@ -82,7 +104,7 @@ function FilterPanel({ filters, onChange, onClose }: FilterPanelProps) {
           {filters.minTime} - {filters.maxTime} minutes
         </p>
 
-        <div className="range-slider">
+        <div className={styles.rangeslider}>
           <input
             type="range"
             min="5"
@@ -90,8 +112,9 @@ function FilterPanel({ filters, onChange, onClose }: FilterPanelProps) {
             value={filters.minTime}
             onChange={(e) => onChange({ ...filters, minTime: Number(e.target.value) })}
           />
+          <img src={clock} alt="" />
         </div>
-        <div className="range-slider">
+        <div className={styles.rangeslider}>
           <input
             type="range"
             min="5"
@@ -104,7 +127,7 @@ function FilterPanel({ filters, onChange, onClose }: FilterPanelProps) {
         {/* Categories */}
         <h3>Categories</h3>
 
-        <div className="category-list">
+        <div className={styles.categorylist}>
           {categoryNames.map((cat) => (
             <label key={cat}>
               <input
@@ -112,12 +135,13 @@ function FilterPanel({ filters, onChange, onClose }: FilterPanelProps) {
                 checked={filters.categories[cat]}
                 onChange={() => handleCategoryChange(cat)}
               />
+              <img src={getImageSrcFromCategotyName(cat)} alt="" />
               {cat}
             </label>
           ))}
         </div>
 
-        <div className="filter-buttons">
+        <div className={styles.filterbuttons}>
           <button onClick={handleReset}>Reset</button>
           <button onClick={onClose}>Klar</button>
         </div>
