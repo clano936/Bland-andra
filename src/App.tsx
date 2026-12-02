@@ -105,7 +105,9 @@ function App() {
 
     const matchesTime = game.time >= filters.minTime && game.time <= filters.maxTime;
 
-    return matchesCategory && matchesTime;
+    const matchesPeople = game.minPeople <= filters.players && game.maxPeople >= filters.players;
+
+    return matchesCategory && matchesTime && matchesPeople;
   });
   // här skrivs allt ut.
   return (
