@@ -3,13 +3,13 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 
 import Spicy from '../assets/Exporterade/Chili.png';
-import Deep from '../assets/Exporterade/Hjärna.png';
 import Love from '../assets/Exporterade/Hjärta.png';
 import clock from '../assets/Exporterade/Klocka.png';
 import Drinking from '../assets/Exporterade/Öl.png';
 import person from '../assets/Exporterade/Personer.png';
 import Flexibel from '../assets/Exporterade/Rörlighet.png';
 import smile from '../assets/Exporterade/Smile.png';
+import Deep from '../assets/Exporterade/Tankebubla.png';
 import { db } from '../firebase';
 import type { GameProps } from '../types/game';
 import styles from './OneGame.module.css';
@@ -132,7 +132,7 @@ export default function OneGamePage() {
               return (
                 <span
                   key={key}
-                  className={styles.categoryBage}
+                  className={styles.figure}
                   style={{ background: ' #f9741600' }}
                 >
                   <img src={symbol} alt="" />
@@ -156,22 +156,12 @@ export default function OneGamePage() {
 
       {/* Visa bara startknappen om spelet faktiskt har kort */}
       {game.hasCards && game.cards && game.cards.length > 0 && (
-        <div
-          className={styles.starGamebutton}
-          style={{ padding: '0 1.25rem', marginBottom: '1.5rem' }}
+        <button
+          onClick={() => setIsGameActive(true)}
+          className={(stylesPage.pillButton, stylesPage.starGamebutton)}
         >
-          <button
-            className={styles.pillButton}
-            style={{
-              width: '100%',
-              padding: '1rem',
-              fontSize: '1.1rem'
-            }}
-            onClick={() => setIsGameActive(true)}
-          >
-            Starta spelet
-          </button>
-        </div>
+          Starta spelet
+        </button>
       )}
 
       {/* Kortleks-overlayen när spelet är igång */}

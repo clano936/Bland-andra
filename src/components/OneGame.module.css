@@ -25,6 +25,10 @@
 /* Navigation (Används i OneGamePage) */
 .navRow {
   grid-area: nav;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 /* Med bild */
@@ -128,5 +132,13 @@
 
   .description {
     font-size: 0.88rem;
+  }
+
+  .figure {
+    margin-left: 1px;
+    margin-right: 1px;
+    height: 25px;
+    width: 25px;
+    align-items: center;
   }
 }

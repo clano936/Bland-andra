@@ -1,13 +1,13 @@
 import { Link } from 'react-router';
 
 import Spicy from '../assets/Exporterade/Chili.png';
-import Deep from '../assets/Exporterade/Hjärna.png';
 import Love from '../assets/Exporterade/Hjärta.png';
 import clock from '../assets/Exporterade/Klocka.png';
 import Drinking from '../assets/Exporterade/Öl.png';
 import person from '../assets/Exporterade/Personer.png';
 import Flexibel from '../assets/Exporterade/Rörlighet.png';
 import smile from '../assets/Exporterade/Smile.png';
+import Deep from '../assets/Exporterade/Tankebubla.png';
 import type { GameProps } from '../types/game';
 import styles from './OneGame.module.css';
 
@@ -59,7 +59,7 @@ export default function OneGame({ game }: OneGameProps) {
             return (
               <span
                 key={key}
-                className={styles.categoryBage}
+                className={styles.figure}
                 style={{ background: ' #f9741600' }}
               >
                 <img src={symbol} alt="" />
