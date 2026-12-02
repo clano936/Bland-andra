@@ -106,11 +106,18 @@ function FilterPanel({ filters, onChange, onClose }: FilterPanelProps) {
         </p>
 
         <div className={styles.rangeslider}>
-          <img src={clock} alt="" />
+          <img src={clock} alt="" style={{ marginLeft: '10px', marginBottom: '7px'}}/>
 		<MultiRangeSlider
 			min={5}
 			max={15}
 			step={1}
+       ruler={false}
+    style={{ width: '50%', border: 'none', boxShadow: 'none' }}
+    barInnerColor="#cf571a"
+    barLeftColor="#cccccc"
+    barRightColor="#cccccc"
+    thumbLeftColor="#dec7c7"
+    thumbRightColor="#dfdada"
 			minValue={filters.minTime}
 			maxValue={filters.maxTime}
 			 onInput={(e) => {onChange({...filters,minTime: e.minValue, maxTime: e.maxValue});

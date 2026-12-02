@@ -1,6 +1,9 @@
 @media (max-width: 420px) {
   .rangeslider {
-    display: flex;
+      display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
   }
   .rangeslider img {
     height: 15px;
@@ -47,4 +50,6 @@
     --button-text: var(--button-surface-text);
     --button-border: var(--button-surface-border);
   }
+
+
 }
