@@ -8,7 +8,6 @@ import smile from '../assets/Exporterade/Smile.png';
 import deep from '../assets/Exporterade/Tankebubla.png';
 import type { FilterValues } from '../types/filterValues';
 import styles from './FilterPanel.module.css';
-import { useState } from 'react';
 
 interface FilterPanelProps {
   filters: FilterValues;
