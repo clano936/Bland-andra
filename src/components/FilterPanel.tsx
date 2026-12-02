@@ -1,3 +1,5 @@
+import MultiRangeSlider from "multi-range-slider-react";
+
 import chili from '../assets/Exporterade/Chili.png';
 import heart from '../assets/Exporterade/Hjärta.png';
 import clock from '../assets/Exporterade/Klocka.png';
@@ -104,24 +106,18 @@ function FilterPanel({ filters, onChange, onClose }: FilterPanelProps) {
         </p>
 
         <div className={styles.rangeslider}>
-          <input
-            type="range"
-            min="5"
-            max="15"
-            value={filters.minTime}
-            onChange={(e) => onChange({ ...filters, minTime: Number(e.target.value) })}
-          />
           <img src={clock} alt="" />
-        </div>
-        <div className={styles.rangeslider}>
-          <input
-            type="range"
-            min="5"
-            max="15"
-            value={filters.maxTime}
-            onChange={(e) => onChange({ ...filters, maxTime: Number(e.target.value) })}
-          />
-        </div>
+		<MultiRangeSlider
+			min={5}
+			max={15}
+			step={1}
+			minValue={filters.minTime}
+			maxValue={filters.maxTime}
+			 onInput={(e) => {onChange({...filters,minTime: e.minValue, maxTime: e.maxValue});
+			}}  
+		/>
+	</div>
+
 
         {/* Categories */}
         <h3>Categories</h3>
