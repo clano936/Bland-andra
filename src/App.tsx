@@ -11,9 +11,9 @@ import type { GameProps } from './types/game';
 import { getProfile } from './users/profile';
 
 const initialFilters: FilterValues = {
-  players: 2,
-  minTime: 5,
-  maxTime: 120,
+  players: 0,
+  minTime: 0,
+  maxTime: 999,
   categories: {
     spicy: false,
     family: false,
@@ -105,7 +105,7 @@ function App() {
 
     const matchesTime = game.time >= filters.minTime && game.time <= filters.maxTime;
 
-    const matchesPeople = game.minPeople <= filters.players && game.maxPeople >= filters.players;
+    const matchesPeople = filters.players === 0 || (game.minPeople <= filters.players && game.maxPeople >= filters.players);
 
     return matchesCategory && matchesTime && matchesPeople;
   });
