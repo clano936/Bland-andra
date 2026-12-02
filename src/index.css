@@ -20,10 +20,8 @@
   --color-costum-pink: oklch(0.834139 0.081633 342.6683);
 
   /* Ytor */
-  --color-page-background: oklch(0.889517 0.137072 94.2363);
+  --color-page-background: var(--color-costum-orange-light);
   --color-surface: oklch(1 0 0);
-  --color-surface-ligth: oklch(98.703% 0.01058 76.455 / 0.955);
-  --color-surface-muted: oklch(0.943095 0.019786 323.2308);
   --color-card-background: var(--color-costum-orange);
   --color-overlay: oklch(0.217946 0.019595 326.2241 / 0.7);
 
@@ -70,7 +68,7 @@
   );
 
   /* Semantiska roller: byt dessa för att ändra en hel typ av yta. */
-  --color-detail-background: var(--color-surface-ligth);
+  --color-detail-background: var(--color-surface);
   --color-card-hover: var(--color-costum-orange-light);
   --color-text-on-card: var(--color-text-heading);
   --color-stat-background: var(--color-costum-magenta-ligth);
@@ -101,7 +99,7 @@
 
   /* Knappvarianter: moduler väljer en roll, aldrig en egen färg. */
   --button-default-background: var(--color-costum-magenta-ligth);
-  --button-default-hover: var(--color-surface-muted);
+  --button-default-hover: var(--color-surface);
   --button-default-text: var(--color-text-heading);
   --button-default-border: transparent;
   --button-primary-background: var(--color-costum-magenta-dark);
@@ -109,7 +107,7 @@
   --button-primary-text: var(--color-text-on-costum);
   --button-primary-border: transparent;
   --button-surface-background: var(--color-surface);
-  --button-surface-hover: var(--color-surface-muted);
+  --button-surface-hover: var(--color-surface);
   --button-surface-text: var(--color-text);
   --button-surface-border: var(--color-border-strong);
   --button-success-background: var(--color-success-background);

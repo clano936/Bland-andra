@@ -5,7 +5,7 @@
   min-height: 100svh;
   padding-bottom: 4rem;
   font-family: var(--font-body);
-  background-color: var(--color-detail-background);
+  background-color: var(--color-costum-magenta-ligth);
 }
 
 /* Solgul rundad toppsektion */
@@ -25,7 +25,7 @@
   border-radius: var(--radius-large);
 
   color: var(--color-text-on-card);
-  background: var(--color-card-background);
+  background: var(--color-costum-pink);
 
   box-shadow: var(--shadow-button);
   text-decoration: none;
@@ -56,7 +56,6 @@
 }
 
 .pillButton {
-  composes: button from global;
   --button-background: var(--button-surface-background);
   --button-hover-background: var(--button-surface-hover);
   --button-text: var(--button-surface-text);

@@ -14,13 +14,13 @@ interface OneGameProps {
   game: GameProps;
 }
 
-const CATEGORY_INFO: Record<string, { label: string; symbol: string }> = {
-  family: { label: 'Familj', symbol: 'F' },
-  drinking: { label: 'Fest', symbol: Drinking },
-  spicy: { label: 'Spicy', symbol: Spicy },
-  love: { label: 'Kärlek', symbol: Love },
-  deep: { label: 'Djup', symbol: Deep },
-  flexible: { label: 'Flexibel', symbol: Flexibel }
+const CATEGORY_INFO: Record<string, { symbol: string }> = {
+  family: { symbol: 'F' },
+  drinking: { symbol: Drinking },
+  spicy: { symbol: Spicy },
+  love: { symbol: Love },
+  deep: { symbol: Deep },
+  flexible: { symbol: Flexibel }
 };
 
 export default function OneGame({ game }: OneGameProps) {
@@ -53,12 +53,11 @@ export default function OneGame({ game }: OneGameProps) {
         {Object.entries(game.categories)
           .filter(([key, isActive]) => isActive && key in CATEGORY_INFO)
           .map(([key]) => {
-            const { label, symbol } = CATEGORY_INFO[key];
+            const { symbol } = CATEGORY_INFO[key];
 
             return (
               <span key={key} className={styles.categoryBage}>
                 <img src={symbol} alt="" />
-                <span>{label}</span>
               </span>
             );
           })}

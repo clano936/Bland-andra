@@ -49,7 +49,7 @@
 }
 
 .searchInput:hover {
-  background: var(--color-surface-muted);
+  background: var(--color-surface);
 }
 
 .searchInput:focus {
