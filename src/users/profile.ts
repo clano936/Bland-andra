@@ -1,3 +1,5 @@
+import { update } from "firebase/database";
+
 export interface UserProfile {
   saved: string[];
 }
@@ -24,4 +26,20 @@ export function getProfile(): UserProfile {
 
   //retunerar den skapade profilen
   return newProfile;
+}
+
+export function saveProfile(profile: UserProfile): void{
+localStorage.setItem(profileKey, JSON.stringify(profile));
+} 
+
+export function adjustSavedGames(profile: UserProfile, gameID: string): UserProfile{
+  const isSaved = profile.saved.includes(gameID);
+
+  const updatedProfile: UserProfile = {...profile, saved: isSaved ? profile.saved.filter((id) => id === gameID): [...profile.saved, gameID],
+  };
+
+  saveProfile(updatedProfile);
+
+return updatedProfile;
+
 }
