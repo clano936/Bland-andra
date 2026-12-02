@@ -130,7 +130,11 @@ export default function OneGamePage() {
               const { symbol } = CATEGORY_INFO[key];
 
               return (
-                <span key={key} className={styles.categoryBage}>
+                <span
+                  key={key}
+                  className={styles.categoryBage}
+                  style={{ background: ' #f9741600' }}
+                >
                   <img src={symbol} alt="" />
                 </span>
               );
@@ -152,19 +156,20 @@ export default function OneGamePage() {
 
       {/* Visa bara startknappen om spelet faktiskt har kort */}
       {game.hasCards && game.cards && game.cards.length > 0 && (
-        <div style={{ padding: '0 1.25rem', marginBottom: '1.5rem' }}>
+        <div
+          className={styles.starGamebutton}
+          style={{ padding: '0 1.25rem', marginBottom: '1.5rem' }}
+        >
           <button
             className={styles.pillButton}
             style={{
               width: '100%',
               padding: '1rem',
-              background: 'linear-gradient(135deg, #f97316, #ea580c)',
-              color: 'white',
               fontSize: '1.1rem'
             }}
             onClick={() => setIsGameActive(true)}
           >
-            🎮 Starta spelet & visa kort
+            Starta spelet
           </button>
         </div>
       )}
