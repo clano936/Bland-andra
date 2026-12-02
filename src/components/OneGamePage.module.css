@@ -120,3 +120,13 @@
   padding: 0.3rem;
   border-radius: var(--radius-medium);
 }
+
+@media (max-width: 420px) {
+  .figurer {
+    margin-left: 1px;
+    margin-right: 1px;
+    height: 25px;
+    width: 25px;
+    align-items: center;
+  }
+}
