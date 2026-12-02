@@ -10,16 +10,22 @@ interface OneGameProps {
 }
 
 export default function OneGame({ game }: OneGameProps) {
+  const hasImage = game.imageUrl !== 'bild';
   return (
+    /*
     <Link to={`/game/${game.id}`} className={styles.gameCard}>
       <div className={styles.imageWrapper}>
-        <img
-          src={`/${game.imageUrl}`}
-          className={styles.gameImage}
-          alt=""
-          loading="lazy"
-        />
+        <img src={`/${game.imageUrl}`} alt="" loading="lazy" />
       </div>
+*/
+    <Link
+      to={`/game/${game.id}`}
+      className={`${styles.gameCard} ${
+        // Vilken style vi har bestäms om vi har en bild eller inte
+        hasImage ? styles.withImage : styles.withoutImage
+      }`}
+    >
+      {hasImage && <img src={game.imageUrl} className={styles.gameImage} alt="" />}
 
       <div className={styles.content}>
         <h3 className={styles.title}>{game.name}</h3>
