@@ -8,7 +8,7 @@ import Header from './components/Header';
 import { db } from './firebase';
 import type { FilterValues } from './types/filterValues';
 import type { GameProps } from './types/game';
-import { getProfile } from './users/profile';
+//import { getProfile } from './users/profile';
 
 const initialFilters: FilterValues = {
   players: 0,
@@ -27,7 +27,7 @@ const initialFilters: FilterValues = {
 
 function App() {
 
-  const [profile, setProfile] = useState(getProfile);
+  //const [profile, setProfile] = useState(getProfile);
   // State som innehåller alla spel som hämtas från Firebase.
   // Börjar som en tom lista.
   const [games, setGames] = useState<GameProps[]>([]);

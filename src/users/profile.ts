@@ -1,4 +1,4 @@
-import { update } from "firebase/database";
+
 
 export interface UserProfile {
   saved: string[];

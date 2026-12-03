@@ -106,7 +106,7 @@ function FilterPanel({ filters, onChange, onClose }: FilterPanelProps) {
         </p>
 
         <div className={styles.rangeslider}>
-          <img src={clock} alt="" style={{ marginLeft: '10px', marginBottom: '7px'}}/>
+          <img src={clock} alt="" style={{ marginLeft: '10px', marginBottom   : '7px'}}/>
 		<MultiRangeSlider
 			min={5}
 			max={15}

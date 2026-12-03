@@ -2,7 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router';
 
 import App from './App';
 import OneGamePage from './components/OneGamePage';
-import ProfilePage from './components/profilePage';
+import ProfilePage from './components/ProfilePage';
 
 export default function AppRouter() {
   return (

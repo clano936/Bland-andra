@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 
-import logga from '../assets/logga.png';
 import type { FilterValues } from '../types/filterValues';
 import FilterPanel from './FilterPanel';
 import styles from './Header.module.css';
