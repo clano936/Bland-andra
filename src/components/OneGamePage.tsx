@@ -160,7 +160,7 @@ export default function OneGamePage() {
           onClick={() => setIsGameActive(true)}
           className={(stylesPage.pillButton, stylesPage.starGamebutton)}
         >
-          Starta spelet
+          Exempel
         </button>
       )}
 

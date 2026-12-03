@@ -1,5 +1,5 @@
 .header {
-  background: var(  --gradient-detail);
+  background: var(--gradient-detail);
 }
 
 .hero {
@@ -13,7 +13,7 @@
 .title {
   width: 100%;
   margin: 0;
-  color: var(--color-costum-orange);
+  color: var(--color-costum-magenta);
   font-family: var(--font-display);
   font-size: var(--font-size-hero);
   font-weight: 900;
@@ -64,7 +64,7 @@
 
 .filterButton::before,
 .filterButton::after {
-  content: "";
+  content: '';
   position: absolute;
   left: 8px;
   width: 26px;

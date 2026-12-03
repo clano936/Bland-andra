@@ -11,8 +11,8 @@
 
 :root {
   /* costum */
-  --color-costum-magenta: oklch(73.716% 0.18328 323.43);
-  --color-costum-magenta-dark: oklch(0.427618 0.127476 325.7775);
+  --color-costum-magenta: oklch(55.34% 0.19883 323.531);
+  --color-costum-magenta-dark: oklch(43.144% 0.22924 289.963);
   --color-costum-magenta-ligth: oklch(0.902681 0.033119 322.7724);
   --color-costum-yellow: oklch(91.052% 0.15393 96.639);
   --color-costum-orange: oklch(75.862% 0.17676 60.629 / 0.836);
@@ -26,16 +26,16 @@
   --color-overlay: oklch(0.217946 0.019595 326.2241 / 0.7);
 
   /* Text */
-  --color-text: oklch(0.342745 0.02246 320.1019);
+  --color-text: var(----color-costum-magenta-dark);
   --color-text-muted: oklch(0.545392 0.018091 319.4535);
-  --color-text-heading: oklch(0.328334 0.089796 324.7687);
+  --color-text-heading: oklch(32.393% 0.10438 304.221);
   --color-text-on-costum: oklch(1 0 0);
-  --color-text-on-yellow: oklch(0.454948 0.140576 326.5386);
+  --color-text-on-yellow: var(--color-costum-magenta: );
 
   /* Linjer och kontroller */
   --color-border: oklch(0.893686 0.023504 323.6245);
   --color-border-strong: oklch(0.810056 0.043942 322.3361);
-  --color-focus: oklch(0.427618 0.127476 325.7775);
+  --color-focus: var(--color-costum-magenta: );
   --color-control-track: oklch(0.880344 0.017778 320.0603);
   --color-scrollbar: oklch(0.725208 0.007225 53.4063);
 
@@ -53,18 +53,16 @@
 
   /* Gradienter */
   --gradient-page: linear-gradient(
-    180deg,
-    var(--color-costum-yellow) 0%,
-    var(--color-costum-yellow) 28%,
-    var(--color-costum-orange-light) 60%,
-    var(--color-costum-pink) 82%,
-    var(--color-costum-magenta-ligth) 100%
+    35deg,
+    rgba(125, 74, 255, 1) 0%,
+    rgba(221, 120, 255, 1) 80%,
+    rgba(252, 212, 69, 1) 100%
   );
 
   --gradient-detail: linear-gradient(
     145deg,
     var(--color-costum-yellow) 1%,
-    var(--color-costum-magenta) 100%
+    var(--color-costum-orange) 100%
   );
 
   /* Semantiska roller: byt dessa för att ändra en hel typ av yta. */
