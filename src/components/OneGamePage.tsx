@@ -89,6 +89,7 @@ export default function OneGamePage() {
     void navigate('/');
   }
   const hasImage = game.imageUrl !== 'bild';
+  console.log('Spelbild:', game.name, game.imageUrl);
 
   return (
     <main className={stylesPage.container}>
@@ -99,7 +100,7 @@ export default function OneGamePage() {
         }`}
       >
         {hasImage && (
-          <img src={'.' + game.imageUrl} className={styles.gameImage} alt="" />
+          <img src={game.imageUrl} className={styles.gameImage} alt="" />
         )}
 
         <div className={styles.navRow}>

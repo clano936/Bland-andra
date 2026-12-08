@@ -26,6 +26,7 @@ const CATEGORY_INFO: Record<string, { symbol: string }> = {
 
 export default function OneGame({ game }: OneGameProps) {
   const hasImage = game.imageUrl !== 'bild';
+  console.log('Spelbild:', game.name, game.imageUrl);
   return (
     <Link
       to={`/game/${game.id}`}
