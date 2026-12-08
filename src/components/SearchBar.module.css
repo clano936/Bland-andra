@@ -44,18 +44,18 @@
 }
 
 .searchInput::placeholder {
-  color: var(--color-text-muted);
+  color: oklch(37.909% 0.00004 271.152);
   opacity: 0.78;
 }
 
 .searchInput:hover {
-  background: var(--color-surface);
+  background: var(--color-costum-white);
 }
 
 .searchInput:focus {
   border-color: var(--color-costum-magenta-ligth);
   outline: none;
-  box-shadow: var(--shadow-button);
+  box-shadow: var(--color-costum-shadow);
 }
 
 @media (max-width: 440px) {

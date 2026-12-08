@@ -16,27 +16,13 @@
   --color-costum-magenta-ligth: oklch(0.902681 0.033119 322.7724);
   --color-costum-yellow: oklch(91.052% 0.15393 96.639);
   --color-costum-orange: oklch(75.862% 0.17676 60.629 / 0.836);
-  --color-costum-orange-light: oklch(0.833301 0.114567 73.9267);
+  --color-costum-orange-light: oklch(92.894% 0.0604 76.635);
   --color-costum-pink: oklch(0.834139 0.081633 342.6683);
-
-  /* Ytor */
-  --color-page-background: var(--color-costum-orange-light);
-  --color-surface: oklch(1 0 0);
-  --color-card-background: var(--color-costum-orange);
-  --color-overlay: oklch(0.217946 0.019595 326.2241 / 0.7);
-
-  /* Text */
-  --color-text: var(----color-costum-magenta-dark);
-  --color-text-muted: oklch(0.545392 0.018091 319.4535);
-  --color-text-heading: oklch(32.393% 0.10438 304.221);
-  --color-text-on-costum: oklch(1 0 0);
-  --color-text-on-yellow: var(--color-costum-magenta: );
+  --color-costum-white: oklch(1 0 0);
+  --color-costum-shadow: 0 4px 0 oklch(0.317071 0.067708 324.7722 / 0.18);
+  --color-costum-text: oklch(32.393% 0.10438 304.221);
 
   /* Linjer och kontroller */
-  --color-border: oklch(0.893686 0.023504 323.6245);
-  --color-border-strong: oklch(0.810056 0.043942 322.3361);
-  --color-focus: var(--color-costum-magenta: );
-  --color-control-track: oklch(0.880344 0.017778 320.0603);
   --color-scrollbar: oklch(0.725208 0.007225 53.4063);
 
   /* Statusfärger */
@@ -46,10 +32,10 @@
   --color-danger-background: oklch(0.935955 0.031971 47.3528);
 
   /* Skuggor */
-  --shadow-button: 0 4px 0 oklch(0.317071 0.067708 324.7722 / 0.18);
-  --shadow-filter-lines1: 0 9px 0 var(--color-text-muted);
-  --shadow-filter-lines2: 0 18px 0 var(--color-text-muted);
-  --shadow-filter-knobs: 14px 9px 0 var(--color-surface), 4px 18px 0 var(--color-surface);
+  --shadow-filter-lines1: 0 9px 0 var(--color-costum-text);
+  --shadow-filter-lines2: 0 18px 0 var(--color-costum-text);
+  --shadow-filter-knobs:
+    14px 9px 0 var(--color-costum-white), 4px 18px 0 var(--color-costum-white);
 
   /* Gradienter */
   --gradient-page: linear-gradient(
@@ -65,19 +51,6 @@
     var(--color-costum-orange) 100%
   );
 
-  /* Semantiska roller: byt dessa för att ändra en hel typ av yta. */
-  --color-detail-background: var(--color-surface);
-  --color-card-hover: var(--color-costum-orange-light);
-  --color-text-on-card: var(--color-text-heading);
-  --color-stat-background: var(--color-costum-magenta-ligth);
-  --color-category-background: color-mix(in oklch, var(--color-surface) 95%, transparent);
-  --color-rule-number-background: var(--color-costum-orange);
-  --color-rule-number-text: var(--color-text-heading);
-  --color-deck-card-border: var(--color-costum-orange-light);
-  --color-selected-background: var(--color-costum-magenta-dark);
-  --color-selected-border: var(--color-costum-magenta-dark);
-  --color-selected-text: var(--color-text-on-costum);
-
   /* Gemensamma knappar: form, storlek och rörelse. */
   --button-radius: var(--radius-pill);
   --button-min-height: 44px;
@@ -86,8 +59,6 @@
   --button-border-width: 2px;
   --button-font-size: 0.875rem;
   --button-font-weight: 700;
-  --button-shadow: var(--shadow-button);
-  --button-hover-shadow: var(--shadow-small);
   --control-duration: 160ms;
   --control-easing: ease;
   --focus-outline: 3px solid var(--color-focus);
@@ -96,34 +67,13 @@
   --disabled-opacity: 0.5;
 
   /* Knappvarianter: moduler väljer en roll, aldrig en egen färg. */
-  --button-default-background: var(--color-costum-magenta-ligth);
-  --button-default-hover: var(--color-surface);
-  --button-default-text: var(--color-text-heading);
-  --button-default-border: transparent;
-  --button-primary-background: var(--color-costum-magenta-dark);
-  --button-primary-hover: var(--color-text-heading);
-  --button-primary-text: var(--color-text-on-costum);
-  --button-primary-border: transparent;
   --button-surface-background: var(--color-surface);
-  --button-surface-hover: var(--color-surface);
   --button-surface-text: var(--color-text);
-  --button-surface-border: var(--color-border-strong);
   --button-success-background: var(--color-success-background);
-  --button-success-hover: color-mix(
-    in oklch,
-    var(--color-success-background) 88%,
-    var(--color-success)
-  );
   --button-success-text: var(--color-success);
   --button-danger-background: var(--color-danger-background);
-  --button-danger-hover: color-mix(
-    in oklch,
-    var(--color-danger-background) 88%,
-    var(--color-danger)
-  );
   --button-danger-text: var(--color-danger);
   --button-logo-background: var(--color-costum-yellow);
-  --button-logo-hover: var(--color-costum-orange-light);
 
   /* Typografi */
   --font-body: sans-serif;
@@ -247,8 +197,7 @@ p {
    ================================================== */
 
 :where(button, [role='button'], .button) {
-  --button-background: var(--button-default-background);
-  --button-hover-background: var(--button-default-hover);
+  --button-background: var(--color-costum-magenta-ligth);
   --button-text: var(--button-default-text);
   --button-border: var(--button-default-border);
 
@@ -282,41 +231,29 @@ p {
 
 :where(.button--primary) {
   --button-background: var(--button-primary-background);
-  --button-hover-background: var(--button-primary-hover);
   --button-text: var(--button-primary-text);
   --button-border: var(--button-primary-border);
 }
 
 :where(.button--surface) {
   --button-background: var(--button-surface-background);
-  --button-hover-background: var(--button-surface-hover);
   --button-text: var(--button-surface-text);
   --button-border: var(--button-surface-border);
 }
 
 :where(.button--success) {
   --button-background: var(--button-success-background);
-  --button-hover-background: var(--button-success-hover);
   --button-text: var(--button-success-text);
 }
 
 :where(.button--danger) {
   --button-background: var(--button-danger-background);
-  --button-hover-background: var(--button-danger-hover);
   --button-text: var(--button-danger-text);
 }
 
 :where(button, [role='button'], .button):focus-visible {
   outline: var(--focus-outline);
   outline-offset: var(--focus-offset);
-}
-
-@media (hover: hover) {
-  :where(button, [role='button'], .button):not(:disabled, [aria-disabled='true']):hover {
-    background: var(--button-hover-background);
-    box-shadow: var(--button-hover-shadow);
-    transform: translateY(-1px);
-  }
 }
 
 :where(button, [role='button'], .button):not(:disabled, [aria-disabled='true']):active {

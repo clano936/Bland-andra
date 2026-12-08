@@ -27,10 +27,10 @@
   border: 0;
   border-radius: var(--radius-large);
 
-  color: var(--color-text-on-card);
+  color: var(--color-costum-text);
   background: var(--color-costum-pink);
 
-  box-shadow: var(--shadow-button);
+  box-shadow: var(--color-costum-shadow);
   text-decoration: none;
 }
 
@@ -43,8 +43,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: var(--color-category-background);
-  color: var(--color-text-heading);
+  background-color: var(--color-costum-white);
+  color: var(--color-costum-text);
   font-size: 0.8rem;
   font-weight: 600;
   border-radius: var(--radius-pill);
@@ -59,10 +59,9 @@
 }
 
 .pillButton {
-  --button-background: var(--button-surface-background);
-  --button-hover-background: var(--button-surface-hover);
-  --button-text: var(--button-surface-text);
-  --button-border: var(--button-surface-border);
+  --button-background: var(--color-costum-white);
+  --button-text: var(--color-costum-text);
+  --button-border: var(--color-costum-pink);
 }
 
 .emoji {
@@ -101,7 +100,7 @@
   display: flex;
   align-items: flex-start;
   gap: 0.75rem;
-  background: var(--color-surface);
+  background: var(--color-costum-white);
   border-radius: var(--radius-medium);
   padding: 1rem;
 }
@@ -110,8 +109,8 @@
   width: 2rem;
   height: 2rem;
   border-radius: 50%;
-  background: var(--color-rule-number-background);
-  color: var(--color-rule-number-text);
+  background: var(--color-costum-orange);
+  color: var(--color-costum-text);
   display: grid;
   place-items: center;
   font-weight: bold;
@@ -119,11 +118,11 @@
 }
 
 .infoBackground {
-  background: var(--color-card-background);
+  background: var(--color-costum-orange);
   padding: 0.3rem;
   border-radius: var(--radius-medium);
 }
 .starGamebutton {
   width: 300px;
-  background: var(--color-card-background);
+  background: var(--color-costum-orange);
 }

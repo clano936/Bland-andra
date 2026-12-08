@@ -22,8 +22,8 @@
 .message {
   padding: 24px;
   border-radius: var(--radius-medium);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-button);
+  background: var(--color-costum-white);
+  box-shadow: var(--color-costum-shadow);
   text-align: center;
 }
 

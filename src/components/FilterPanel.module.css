@@ -1,9 +1,9 @@
 @media (max-width: 420px) {
   .rangeslider {
-      display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
   }
   .rangeslider img {
     height: 15px;
@@ -33,10 +33,9 @@
     padding-top: 2px;
   }
   .filterbuttons button {
-    --button-background: var(--button-surface-background);
-    --button-hover-background: var(--button-surface-hover);
-    --button-text: var(--button-surface-text);
-    --button-border: var(--button-surface-border);
+    --button-background: var(--color-costum-white);
+    --button-text: var(--colur-costum-text);
+    --button-border: var(--color-costum-pink);
   }
 
   .filterheader {
@@ -45,11 +44,8 @@
     padding-top: 2px;
   }
   .filterheader button {
-    --button-background: var(--button-surface-background);
-    --button-hover-background: var(--button-surface-hover);
-    --button-text: var(--button-surface-text);
-    --button-border: var(--button-surface-border);
+    --button-background: var(--color-costum-white);
+    --button-text: var(--colur-costum-text);
+    --button-border: var(--color-costum-pink);
   }
-
-
 }

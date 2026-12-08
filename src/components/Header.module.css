@@ -32,12 +32,11 @@
   gap: 14px;
   padding: 22px clamp(18px, 6vw, 36px);
   border-radius: var(--radius-large) var(--radius-large) 0 0;
-  background: var(--color-surface);
+  background: var(--color-costum-white);
 }
 
 .logoButton {
-  --button-background: var(--button-logo-background);
-  --button-hover-background: var(--button-logo-hover);
+  --button-background: var(--color-costum-yellow);
   overflow: hidden;
 }
 
@@ -71,7 +70,7 @@
   height: 4px;
   border-radius: var(--radius-pill);
   /*STRECKEN PÅ FILTER BUTTON*/
-  background: var(--color-text-muted); /*Streck 1*/
+  background: var(--color-costum-text); /*Streck 1*/
   box-shadow: var(--shadow-filter-lines1), var(--shadow-filter-lines2); /*Stteck 2 och 3*/
 }
 
@@ -82,7 +81,7 @@
 .filterButton::after {
   top: 12px;
   width: 7px;
-  background: var(--color-surface);
+  background: var(--color-costum-white);
   box-shadow: var(--shadow-filter-knobs);
 }
 

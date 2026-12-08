@@ -1,7 +1,7 @@
 .overlay {
   position: fixed;
   inset: 0;
-  background: var(--color-overlay);
+  background: oklch(0.217946 0.019595 326.2241 / 0.7);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -11,7 +11,7 @@
 }
 
 .deckContainer {
-  background: var(--color-detail-background);
+  background: var(--color-costum-white);
   width: 100%;
   max-width: 400px;
   max-height: calc(100svh - 2rem);
@@ -19,7 +19,7 @@
   overflow-x: hidden;
   border-radius: var(--radius-large);
   padding: 1.5rem;
-  box-shadow: var(--shadow-button);
+  box-shadow: var(--color-costum-shadow);
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
@@ -35,7 +35,7 @@
 .deckTitle {
   font-weight: 700;
   font-size: 1.1rem;
-  color: var(--color-text-heading);
+  color: var(--color-costum-text);
 }
 
 .closeBtn {
@@ -47,17 +47,17 @@
 
 /* Själva spelkortet */
 .card {
-  background: var(--color-surface);
+  background: var(--color-costum-orange-light);
   min-height: 220px;
   border-radius: var(--radius-medium);
-  border: 2px solid var(--color-deck-card-border);
+  border: 2px solid var(--color-costum-orange);
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  box-shadow: var(--shadow-button);
+  box-shadow: var(--color-costum-shadow);
   position: relative;
   touch-action: none; /* Viktigt! Hindrar sidan från att skrolla när man drar */
 }
@@ -67,14 +67,14 @@
   top: 0.75rem;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--color-text-muted);
+  color: var(--color-costum-text);
   text-transform: uppercase;
 }
 
 .cardText {
-  font-size: 1.35rem;
+  font-size: 1.45rem;
   font-weight: 700;
-  color: var(--color-text);
+  color: var(--color-costum-shadow);
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
@@ -135,5 +135,5 @@
 
 .hintText {
   font-size: 0.8rem;
-  color: var(--color-text-muted);
+  color: var(--color-costum-text);
 }
