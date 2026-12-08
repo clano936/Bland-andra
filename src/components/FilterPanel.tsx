@@ -1,4 +1,4 @@
-import MultiRangeSlider from "multi-range-slider-react";
+import MultiRangeSlider from 'multi-range-slider-react';
 
 import chili from '../assets/Exporterade/Chili.png';
 import heart from '../assets/Exporterade/Hjärta.png';
@@ -71,7 +71,7 @@ function FilterPanel({ filters, onChange, onClose }: FilterPanelProps) {
 
   return (
     <div className="filter-overlay" onClick={onClose}>
-      <div className="filter-panel" onClick={(e) => e.stopPropagation()}>
+      <div className={styles.filterpanel} onClick={(e) => e.stopPropagation()}>
         <div className={styles.filterheader}>
           <h2>Filter games</h2>
 
@@ -106,25 +106,25 @@ function FilterPanel({ filters, onChange, onClose }: FilterPanelProps) {
         </p>
 
         <div className={styles.rangeslider}>
-          <img src={clock} alt="" style={{ marginLeft: '10px', marginBottom   : '7px'}}/>
-		<MultiRangeSlider
-			min={5}
-			max={15}
-			step={1}
-       ruler={false}
-    style={{ width: '50%', border: 'none', boxShadow: 'none' }}
-    barInnerColor="#cf571a"
-    barLeftColor="#cccccc"
-    barRightColor="#cccccc"
-    thumbLeftColor="#dec7c7"
-    thumbRightColor="#dfdada"
-			minValue={filters.minTime}
-			maxValue={filters.maxTime}
-			 onInput={(e) => {onChange({...filters,minTime: e.minValue, maxTime: e.maxValue});
-			}}  
-		/>
-	</div>
-
+          <img src={clock} alt="" style={{ marginLeft: '10px', marginBottom: '7px' }} />
+          <MultiRangeSlider
+            min={5}
+            max={15}
+            step={1}
+            ruler={false}
+            style={{ width: '50%', border: 'none', boxShadow: 'none' }}
+            barInnerColor="#cf571a"
+            barLeftColor="#cccccc"
+            barRightColor="#cccccc"
+            thumbLeftColor="#dec7c7"
+            thumbRightColor="#dfdada"
+            minValue={filters.minTime}
+            maxValue={filters.maxTime}
+            onInput={(e) => {
+              onChange({ ...filters, minTime: e.minValue, maxTime: e.maxValue });
+            }}
+          />
+        </div>
 
         {/* Categories */}
         <h3>Categories</h3>

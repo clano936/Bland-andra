@@ -1,8 +1,11 @@
+.filterpanel {
+  padding: 20px;
+}
 @media (max-width: 420px) {
   .rangeslider {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 6px;
     width: 100%;
   }
   .rangeslider img {
@@ -13,13 +16,13 @@
   .categorylist {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+    gap: 5px;
   }
 
   .categorylist label {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 4px;
   }
 
   .categorylist img {
@@ -28,8 +31,7 @@
   }
   .filterbuttons {
     display: flex;
-    gap: 10px;
-    padding-bottom: 5px;
+    gap: 5px;
     padding-top: 2px;
   }
   .filterbuttons button {
@@ -38,11 +40,6 @@
     --button-border: var(--color-costum-pink);
   }
 
-  .filterheader {
-    margin-bottom: 15px;
-    margin-top: 0;
-    padding-top: 2px;
-  }
   .filterheader button {
     --button-background: var(--color-costum-white);
     --button-text: var(--colur-costum-text);
