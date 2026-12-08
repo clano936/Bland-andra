@@ -122,14 +122,12 @@
 }
 
 .actionBtnPass {
-  composes: button from global;
   --button-background: var(--button-danger-background);
   --button-hover-background: var(--button-danger-hover);
   --button-text: var(--button-danger-text);
 }
 
 .actionBtnDone {
-  composes: button from global;
   --button-background: var(--button-success-background);
   --button-hover-background: var(--button-success-hover);
   --button-text: var(--button-success-text);
