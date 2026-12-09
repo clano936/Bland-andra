@@ -73,15 +73,14 @@ function FilterPanel({ filters, onChange, onClose }: FilterPanelProps) {
     <div className="filter-overlay" onClick={onClose}>
       <div className={styles.filterpanel} onClick={(e) => e.stopPropagation()}>
         <div className={styles.filterheader}>
-          <h2>Filter games</h2>
-
-          <button onClick={onClose}>Back</button>
+          <button type="button" onClick={onClose}>Stäng</button>
+          <h2>Filtrera spel</h2>
         </div>
 
         {/* Number of players */}
-        <h3>Number of players</h3>
+        <h3>Antal spelare</h3>
 
-        <p>{filters.players} players</p>
+        <p>{filters.players} spelare</p>
 
         <div className={styles.rangeslider}>
           <img src={person} alt="" />
@@ -93,16 +92,17 @@ function FilterPanel({ filters, onChange, onClose }: FilterPanelProps) {
             onChange={(e) => onChange({ ...filters, players: Number(e.target.value) })}
           />
           <img src={person} alt="" />
-          {filters.players >= 2 && <img src={person} alt="" />}
           {filters.players >= 3 && <img src={person} alt="" />}
-          {filters.players >= 4 && <img src={person} alt="" />}
+          {filters.players >= 5 && <img src={person} alt="" />}
+          {filters.players >= 7 && <img src={person} alt="" />}
+          {filters.players >= 9 && <img src={person} alt="" />}
         </div>
 
         {/* Game duration */}
-        <h3>Game duration</h3>
+        <h3>Speltid</h3>
 
         <p>
-          {filters.minTime} - {filters.maxTime} minutes
+          {filters.minTime} - {filters.maxTime} minuter
         </p>
 
         <div className={styles.rangeslider}>
@@ -127,7 +127,7 @@ function FilterPanel({ filters, onChange, onClose }: FilterPanelProps) {
         </div>
 
         {/* Categories */}
-        <h3>Categories</h3>
+        <h3>Kategorier</h3>
 
         <div className={styles.categorylist}>
           {categoryNames.map((cat) => (
@@ -144,8 +144,8 @@ function FilterPanel({ filters, onChange, onClose }: FilterPanelProps) {
         </div>
 
         <div className={styles.filterbuttons}>
-          <button onClick={handleReset}>Reset</button>
-          <button onClick={onClose}>Klar</button>
+          <button type="button" onClick={handleReset}>Reset</button>
+          <button type="button" onClick={onClose}>Visa spel</button>
         </div>
       </div>
     </div>

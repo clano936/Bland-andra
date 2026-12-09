@@ -12,8 +12,8 @@ import type { GameProps } from './types/game';
 
 const initialFilters: FilterValues = {
   players: 0,
-  minTime: 0,
-  maxTime: 999,
+  minTime: 5,
+  maxTime: 15,
   categories: {
     spicy: false,
     family: false,

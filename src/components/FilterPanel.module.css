@@ -45,4 +45,13 @@
     --button-text: var(--colur-costum-text);
     --button-border: var(--color-costum-pink);
   }
+
+  .filterheader h2 {
+    text-align: center;
+  }
+  
+  h3 {
+    margin-top: 20px;
+    margin-bottom: 5px;
+  }
 }
