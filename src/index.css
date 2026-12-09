@@ -10,7 +10,7 @@
 }
 
 :root {
-  /* costum */
+  /* Grund färger */
   --color-costum-magenta: oklch(55.34% 0.19883 323.531);
   --color-costum-magenta-dark: oklch(43.144% 0.22924 289.963);
   --color-costum-magenta-ligth: oklch(0.902681 0.033119 322.7724);
@@ -19,17 +19,11 @@
   --color-costum-orange-light: oklch(92.894% 0.0604 76.635);
   --color-costum-pink: oklch(0.834139 0.081633 342.6683);
   --color-costum-white: oklch(1 0 0);
-  --color-costum-shadow: 0 4px 0 oklch(0.317071 0.067708 324.7722 / 0.18);
+  --color-costum-shadow: 0 4px 0 oklch(18.197% 0.05809 324.431 / 0.424);
   --color-costum-text: oklch(32.393% 0.10438 304.221);
 
   /* Linjer och kontroller */
   --color-scrollbar: oklch(0.725208 0.007225 53.4063);
-
-  /* Statusfärger */
-  --color-success: oklch(0.511146 0.10534 156.7235);
-  --color-success-background: oklch(0.946088 0.026421 159.5788);
-  --color-danger: oklch(0.535514 0.13485 35.859);
-  --color-danger-background: oklch(0.935955 0.031971 47.3528);
 
   /* Skuggor */
   --shadow-filter-lines1: 0 9px 0 var(--color-costum-text);
@@ -212,7 +206,7 @@ p {
   border-radius: var(--button-radius);
   color: var(--button-text);
   background: var(--button-background);
-  box-shadow: var(--button-shadow);
+  box-shadow: var(--color-costum-shadow);
   font-family: var(--font-body);
   font-size: var(--button-font-size);
   font-weight: var(--button-font-weight);
