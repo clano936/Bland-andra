@@ -1,13 +1,14 @@
 import type { GameProps } from '../types/game';
-import OneGame from './OneGame';
 import styles from './GameList.module.css';
+import OneGame from './OneGame';
 
 interface GameListProps {
   games: GameProps[];
   loading: boolean;
+   heading?: string;
 }
 
-export default function GameList({ games, loading }: GameListProps) {
+export default function GameList({ games, loading, heading = 'rekommenderat'}: GameListProps) {
   if (loading) {
     return (
       <section className={styles.gameSection}>
@@ -26,7 +27,7 @@ export default function GameList({ games, loading }: GameListProps) {
 
   return (
     <main className={styles.gameSection}>
-      <h2 className={styles.heading}>Rekommenderat</h2>
+      <h2 className={styles.heading}>{heading}</h2>
 
       <div className={styles.gameGrid}>
         {games.map((game) => (

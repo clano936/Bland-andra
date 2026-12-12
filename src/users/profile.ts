@@ -35,7 +35,7 @@ localStorage.setItem(profileKey, JSON.stringify(profile));
 export function adjustSavedGames(profile: UserProfile, gameID: string): UserProfile{
   const isSaved = profile.saved.includes(gameID);
 
-  const updatedProfile: UserProfile = {...profile, saved: isSaved ? profile.saved.filter((id) => id === gameID): [...profile.saved, gameID],
+  const updatedProfile: UserProfile = {...profile, saved: isSaved ? profile.saved.filter((id) => id !== gameID): [...profile.saved, gameID],
   };
 
   saveProfile(updatedProfile);

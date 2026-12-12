@@ -12,6 +12,8 @@ import smile from '../assets/Exporterade/Smile.png';
 import Deep from '../assets/Exporterade/Tankebubla.png';
 import { db } from '../firebase';
 import type { GameProps } from '../types/game';
+import { adjustSavedGames } from '../users/profile';
+import { useProfile } from '../users/ProfileContext';
 import styles from './OneGame.module.css';
 import OneGameCardDeck from './OneGameCardDeck';
 import stylesPage from './OneGamePage.module.css';
@@ -41,12 +43,15 @@ const CATEGORY_INFO: Record<string, { symbol: string }> = {
 export default function OneGamePage() {
   const navigate = useNavigate();
   const { id } = useParams();
-
+  
   const [game, setGame] = useState<GameProps | undefined>();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [isGameActive, setIsGameActive] = useState(false);
-
+  const { profile, updateProfile } = useProfile();
+  
+  const isSaved = profile.saved.includes(game?.id ?? '');
+  
   useEffect(() => {
     let cancelled = false;
 
@@ -104,7 +109,12 @@ export default function OneGamePage() {
           <button className={stylesPage.pillButton} onClick={onBack}>
             ← Alla spel
           </button>
-          <button className={stylesPage.pillButton}>♡ Spara</button>
+         <button
+  className={stylesPage.pillButton}
+  onClick={() => updateProfile(adjustSavedGames(profile, game.id))}
+>
+  {isSaved ? '♥ Sparad' : '♡ Spara'}
+</button>
         </div>
 
         <div className={styles.content}>
