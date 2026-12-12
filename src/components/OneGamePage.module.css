@@ -78,6 +78,15 @@
   padding-left: 0.7rem;
 }
 
+.card {
+  /* Behåll din tidigare styling */
+  transition: transform 0.2s ease;
+}
+
+.flyOut {
+  transition: transform 0.4s ease-in;
+}
+
 .description {
   font-size: 1rem;
   padding: 0.5rem 0.7rem;
